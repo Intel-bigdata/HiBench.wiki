@@ -4,6 +4,8 @@
 
      Setup JDK, Hadoop-YARN, Spark runtime environment properly.
 
+     Install thrift to `/usr/bin/thrift`
+
      Download/checkout HiBench benchmark suite
 
      Run `<HiBench_Root>/bin/build-all.sh` to build HiBench.
