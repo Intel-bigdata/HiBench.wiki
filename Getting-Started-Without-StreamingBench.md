@@ -4,7 +4,7 @@
 
      (1) Setup JDK, Hadoop-YARN, Spark runtime environment properly.
 
-     (2) For HiBench V5.0 and later, thrift is required to be installed to `/usr/bin/thrift`
+     (2) For HiBench V4.0 and later, python 2.x(>=2.6) is required. For HiBench V5.0 and later, thrift is required to be installed to `/usr/bin/thrift`
 
      (3) Download/checkout HiBench benchmark suite
 
@@ -15,9 +15,8 @@
 
      Optionally you can run `<HiBench_Root>/bin/build-all.sh` to build HiBench for all known Spark and MR versions.
 
-     Note: For HiBench V4.0 and later, python 2.x(>=2.6) is required.
 
-2. [HiBench Configurations.](#hibenchconf)
+2. HiBench Configurations.
 
      For minimum requirements: create & edit `conf/99-user_defined_properties.conf`：
 
@@ -33,11 +32,16 @@
 
      Note: For YARN mode, set `hibench.spark.master` to `yarn-client`. (`yarn-cluster` is not supported yet)
 
+     If the spark and hadoop version is not auto probed correctly, please set `hibench.hadoop.exexutable`, `hibench.hadoop.version` and `hibench.spark.version` in 99-user_defined_properties.conf.
+
      To run HiBench on HDP, please specify `hibench.hadoop.mapreduce.home` to the mapreduce home, normally it should be "/usr/hdp/current/hadoop-mapreduce-client". Also please specify `hibench.hadoop.release` to "hdp".
 
-3. Run
+3. Run. For example, to run a single workload `wordcount` on Spark.
 
-   Execute the `<HiBench_Root>/bin/run-all.sh` to run all workloads with all language APIs with `large` data scale.
+           workloads/wordcount/prepare/prepare.sh
+           workloads/wordcount/spark/scala/bin/run.sh
+
+   You can also try `<HiBench_Root>/bin/run-all.sh` to run all workloads. Note: The same configuration may not work for all workloads.
 
 4. View the report:
 
