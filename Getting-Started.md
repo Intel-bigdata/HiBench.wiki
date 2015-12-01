@@ -1,4 +1,4 @@
-### Getting Started Without StreamingBench ###
+### Getting Started ###
 
 1. System setup.
 
