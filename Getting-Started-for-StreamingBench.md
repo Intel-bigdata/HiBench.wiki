@@ -66,7 +66,7 @@
 
 6. HiBench setup 
 
-     Same as [step.2 in previous section](#hibenchconf).
+     Same as step.2 in Getting Started
 
      Streaming workloads is defined in `conf/99-user_defined_properties.conf`, in `hibench.streamingbench.benchname`. You may set it to a value of following: `identity`, `sample`, `project`, `grep`, `wordcount`, `distinctcount` and `statistics`.
 
@@ -89,15 +89,23 @@
      hibench.streamingbench.storm.nimbusAPIPort | port number of storm-nimbus
      hibench.streamingbench.storm.ackon		| ack mode on/off for storm
 
-     Note: For SparkStreaming, receiver mode (Spark version >= 1.4). The first run will always fail. You'll need to wait a few more minutes, running `prepare/zkUtils.sh` to ensure the topic has be created. Then re-run the workload again. For Spark version == 1.3, it'll be OK.
+7. Run. Usually you need to run the streaming data generation scripts to push data to kafka while running the streaming job. Please create the kafka topics first, generate the seed file and then generate the real data. You can run the following 3 scripts.
 
-7. View the report:
+        workloads/stremingbench/prepare/initTopics.sh
+        workloads/stremingbench/prepare/genSeedDataset.sh
+        workloads/stremingbench/prepare/gendata.sh
+
+    While the data are being sent to kafka, start the streaming job like Spark Streaming to process the data:
+
+        workloads/stremingbench/spark/bin/run.sh
+
+8. View the report:
    
-   Same as [step.4 in previous section](#viewreport)
+   Same as step.4 in Getting Started.
       
    However, the streamingbench is very different with nonstreaming workloads. Streaming workloads will collect throughput and lattency endlessly and print to terminal directly and log to `report/<workload>/<language APIs>/bench.log`.
 
-8. Stop the streaming workloads:
+9. Stop the streaming workloads:
 
    For SparkStreaming press `ctrl+c` will stop the works. For Storm & Trident, you'll need to execute `storm/bin/stop.sh` to stop the works. For Samza, currently you'll have to kill all applications in YARN manually, or restart YARN cluster directly.
 
