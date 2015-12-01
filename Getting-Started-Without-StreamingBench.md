@@ -2,15 +2,20 @@
 
 1. System setup.
 
-     Setup JDK, Hadoop-YARN, Spark runtime environment properly.
+     (1) Setup JDK, Hadoop-YARN, Spark runtime environment properly.
 
-     Install thrift to `/usr/bin/thrift`
+     (2) For HiBench V5.0 and later, thrift is required to be installed to `/usr/bin/thrift`
 
-     Download/checkout HiBench benchmark suite
+     (3) Download/checkout HiBench benchmark suite
 
-     Run `<HiBench_Root>/bin/build-all.sh` to build HiBench.
+     (4) Build HiBench with Maven. Please specify Spark version and Map Reduce version. For example, for Spark 1.5 and MR2, run
 
-     Note: Begin from HiBench V4.0, HiBench will need python 2.x(>=2.6) .
+         cd src
+         mvn clean package -D spark1.5 -D MR2
+
+     Optionally you can run `<HiBench_Root>/bin/build-all.sh` to build HiBench for all known Spark and MR versions.
+
+     Note: For HiBench V4.0 and later, python 2.x(>=2.6) is required.
 
 2. [HiBench Configurations.](#hibenchconf)
 
