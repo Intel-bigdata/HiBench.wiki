@@ -2,7 +2,8 @@
 
 1. Prerequirements.
 
-     Finish configurations described in above section. Hadoop cluster and spark must be properly configured. For running Samza, Hadoop YARN cluster is needed.
+     Finish configurations described in [Getting Started](https://github.com/intel-hadoop/HiBench/wiki/Getting-Started)
+. For running Samza, Hadoop YARN cluster is needed.
 
      Download & setup ZooKeeper (3.3.3 is preferred).
 
