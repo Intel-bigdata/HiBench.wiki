@@ -4,7 +4,7 @@
 
      (1) Setup JDK, Hadoop-YARN, Spark runtime environment properly.
 
-     (2) For HiBench V4.0 and later, python 2.x(>=2.6) is required. For HiBench V5.0 and later, thrift is required to be installed to `/usr/bin/thrift`
+     (2) For HiBench V4.0 and later, python 2.x(>=2.6) is required.
 
      (3) Download/checkout HiBench benchmark suite
 
