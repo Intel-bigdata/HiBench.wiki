@@ -32,7 +32,7 @@
 
      Note: For YARN mode, set `hibench.spark.master` to `yarn-client`. (`yarn-cluster` is not supported yet)
 
-     If the spark and hadoop version is not auto probed correctly, please set `hibench.hadoop.exexutable`, `hibench.hadoop.version` and `hibench.spark.version` in 99-user_defined_properties.conf.
+     If the spark and hadoop version is not auto probed correctly, please set `hibench.hadoop.executable`, `hibench.hadoop.version` and `hibench.spark.version` in 99-user_defined_properties.conf.
 
      To run HiBench on HDP, please specify `hibench.hadoop.mapreduce.home` to the mapreduce home, normally it should be "/usr/hdp/current/hadoop-mapreduce-client". Also please specify `hibench.hadoop.release` to "hdp".
 
