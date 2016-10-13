@@ -89,25 +89,19 @@
      hibench.streambench.debugMode | wether to choose debug mode
      hibench.streambench.kafka.consumerGroup | kafka consuer group
      hibench.streambench.kafka.topicPartitions | the partitions of topic
-     
      hibench.streambench.datagen.intervalSpan  |  interval for generating data        
      hibench.streambench.datagen.recordsPerInterval | the number of records generated per interval
      hibench.streambench.datagen.recordLength  |  length of each record      
      hibench.streambench.datagen.producerNumber  |  the number of data producer
-
      hibench.streambench.spark.batchInterval  | the batch interval of spark streaming
-
      hibench.spark.master  | the master url of spark
      spark.executor.memory  |  the memory of spark executor
-     
      hibench.streambench.flink.parallelism  |   the parallelism of flink 
      hibench.streambench.flink.bufferTimeout  |  
-
      hibench.streambench.storm.ackon  |  ack mode on/off for storm
      hibench.streambench.storm.worker_count |  the number of worker
      hibench.streambench.storm.spout_threads  |  the number of threads of spout
      hibench.streambench.storm.bolt_threads   |  the number of threads of bolt
-
      hibench.streambench.gearpump.parallelism   | the parallelism of storm
      hibench.streambench.gearpump.executors  | the number of executors
 
