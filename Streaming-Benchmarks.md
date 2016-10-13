@@ -2,11 +2,9 @@
  Our testing framework consists of the following parts:
   
 -  Data generator
-
 > The role of `Data Generator` is to generate a steady stream of data to `Kafka Cluster`. The data are laebled with timestamp and the feed name is `Topic A`.
 
 -  Kafka cluster
-
 > Kafka is a message queue or messaging system. The `Topic A` is flowing from `Kafka Cluster` to `Test Cluster`.
 
 -  Test cluster
