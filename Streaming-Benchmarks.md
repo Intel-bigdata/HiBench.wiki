@@ -39,8 +39,8 @@
 
 * The first file you need to configure is: `conf/01-default-streamingbench.conf`
 
-     Param Name                 | Param Meaning
-     ---------------------------|--------------------------------------------------------
+     Param Name      | Param Meaning
+     ----------------|--------------------------------------------------------
      hibench.streambench.testCase | Available `benchname`: `identity`, `repartition`, `wordcount`, `fixwindow`.
      hibench.streambench.zkHost | Zookeeper address for Kafka server. Written in mode `HOSTNAME:HOSTPORT`.
      hibench.streambench.sampleProbability | Probability used in sample test case.
