@@ -88,7 +88,9 @@ Usually you need to run the streaming data generation scripts to push data to ka
 
 ```
   workloads/stremingbench/prepare/initTopics.sh
+
   workloads/stremingbench/prepare/genSeedDataset.sh
+
   workloads/stremingbench/prepare/gendata.sh
 ```
 While the data are being sent to kafka, start the streaming job like Spark Streaming to process the data:
@@ -98,3 +100,4 @@ While the data are being sent to kafka, start the streaming job like Spark Strea
 ```
 
 ### View the report.
+You can use `metrics reader` to collect the report data. 
