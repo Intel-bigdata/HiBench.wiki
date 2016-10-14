@@ -39,49 +39,48 @@
 
 * The first file you need to configure is: `conf/01-default-streamingbench.conf`
 
-     Param Name      | Param Meaning
-     ----------------|--------------------------------------------------------
-     hibench.streambench.testCase | Available `benchname`: `identity`, `repartition`, `wordcount`, `fixwindow`.
-     hibench.streambench.zkHost | Zookeeper address for Kafka server. Written in mode `HOSTNAME:HOSTPORT`.
-     hibench.streambench.sampleProbability | Probability used in sample test case.
-     hibench.streambench.debugMode | Indicate whether in debug mode for correctness verification (default as `false`).
-     hibench.streambench.kafka.home | /PATH/TO/KAFKA/HOME
-     hibench.streambench.kafka.topicPartitions | The number of partitions of generated topic (default as: 20).
-     hibench.streambench.kafka.consumerGroup  | The consumer group of the consumer for Kafka (default as： HiBench).
-     hibench.streambench.kafka.brokerList | Kafka broker lists, written in mode "host:port,host:port,..." (default: HOSTNAME:HOSTPORT).
-     hibench.streambench.kafka.offsetReset | Set the starting offset of kafkaConsumer (default: largest).
-     hibench.streambench.datagen.intervalSpan | Interval span in millisecond (default: 50).
-     hibench.streambench.datagen.recordsPerInterval | Number of records to generate per interval span (default: 5).
-     hibench.streambench.datagen.totalRecords | Number of total records that will be generated (default: -1 means infinity).
-     hibench.streambench.datagen.totalRounds | Total round count of data send (default: -1 means infinity).
-     hibench.streambench.datagen.dir | Default path to store seed files (default: ${hibench.hdfs.data.dir}/Streaming).
-     hibench.streambench.datagen.recordLength | Fixed length of record (default: 200).
-     hibench.streambench.datagen.producerNumber | Number of `KafkaProducer` running on different thread (default: 1). The limitation of a single `KafkaProducer` is about `100Mb/s`.
-     hibench.streambench.fixWindowDuration | The duration of window (in ms).
-     hibench.streambench.fixWindowSlideStep |  The slide step of window (in ms).
-     hibench.streambench.spark.receiverNumber | Number of nodes that will receive kafka input (default: 4).
-     hibench.streambench.spark.batchInterval | Spark streaming Batchnterval in millisecond (default 100).
-     hibench.streambench.spark.storageLevel | Indicate RDD storage level. (default: 2). 0 means `StorageLevel.MEMORY_ONLY`. 1 means `StorageLevel.MEMORY_AND_DISK_SER`. other means `StorageLevel.MEMORY_AND_DISK_SER_2`.
-     hibench.streambench.spark.enableWAL | Indicate whether to test the write ahead log new feature (default: false).
-     hibench.streambench.spark.checkpointPath | If `testWAL` is true, this path to store stream context in hdfs shall be specified. If false, it can be empty (default: /var/tmp)
-     hibench.streambench.spark.useDirectMode | Whether to use direct approach or not (dafault: true).
-     hibench.streambench.flink.home | /PATH/TO/FLINK/HOME
-     hibench.streambench.flink.parallelism | Default parallelism of Flink job.
-     hibench.streambench.flink.bufferTimeout | 
-     hibench.streambench.flink.checkpointDuration | 
-     hibench.streambench.storm.home | /PATH/TO/STORM/HOME
-     hibench.streambench.storm.nimbus | Nimbus of storm cluster.
-     hibench.streambench.storm.nimbusAPIPort | Nimbus port (default as 6627).
-     hibench.streambench.storm.nimbusContactInterval | Time interval to contact nimbus to judge if finished.
-     hibench.streambench.storm.worker_count | Number of workers of Storm. Number of most bolt threads is also equal to this param.
-     hibench.streambench.storm.spout_threads | Number of kafka spout threads of Storm.
-     hibench.streambench.storm.bolt_threads | Number of bolt threads altogether.
-     hibench.streambench.storm.read_from_start | Kafka arg indicating whether to read data from kafka from the start or go on to read from last position (default as `true`).
-     hibench.streambench.storm.ackon | Whether to run on ack (default as `true`).
-     hibench.streambench.gearpump.home | /PATH/TO/GEARPUMP/HOME
-     hibench.streambench.gearpump.executors | 
-     hibench.streambench.gearpump.parallelism | 
-
+Param Name      | Param Meaning
+----------------|--------------------------------------------------------
+hibench.streambench.testCase | Available `benchname`: `identity`, `repartition`, `wordcount`, `fixwindow`.
+hibench.streambench.zkHost | Zookeeper address for Kafka server. Written in mode `HOSTNAME:HOSTPORT`.
+hibench.streambench.sampleProbability | Probability used in sample test case.
+hibench.streambench.debugMode | Indicate whether in debug mode for correctness verification (default as `false`).
+hibench.streambench.kafka.home | /PATH/TO/KAFKA/HOME
+hibench.streambench.kafka.topicPartitions | The number of partitions of generated topic (default as: 20).
+hibench.streambench.kafka.consumerGroup  | The consumer group of the consumer for Kafka (default as： HiBench).
+hibench.streambench.kafka.brokerList | Kafka broker lists, written in mode "host:port,host:port,..." (default: HOSTNAME:HOSTPORT).
+hibench.streambench.kafka.offsetReset | Set the starting offset of kafkaConsumer (default: largest).
+hibench.streambench.datagen.intervalSpan | Interval span in millisecond (default: 50).
+hibench.streambench.datagen.recordsPerInterval | Number of records to generate per interval span (default: 5).
+hibench.streambench.datagen.totalRecords | Number of total records that will be generated (default: -1 means infinity).
+hibench.streambench.datagen.totalRounds | Total round count of data send (default: -1 means infinity).
+hibench.streambench.datagen.dir | Default path to store seed files (default: ${hibench.hdfs.data.dir}/Streaming).
+hibench.streambench.datagen.recordLength | Fixed length of record (default: 200).
+hibench.streambench.datagen.producerNumber | Number of `KafkaProducer` running on different thread (default: 1). The limitation of a single `KafkaProducer` is about `100Mb/s`.
+hibench.streambench.fixWindowDuration | The duration of window (in ms).
+hibench.streambench.fixWindowSlideStep |  The slide step of window (in ms).
+hibench.streambench.spark.receiverNumber | Number of nodes that will receive kafka input (default: 4).
+hibench.streambench.spark.batchInterval | Spark streaming Batchnterval in millisecond (default 100).
+hibench.streambench.spark.storageLevel | Indicate RDD storage level. (default: 2). 0 means `StorageLevel.MEMORY_ONLY`. 1 means `StorageLevel.MEMORY_AND_DISK_SER`. other means `StorageLevel.MEMORY_AND_DISK_SER_2`.
+hibench.streambench.spark.enableWAL | Indicate whether to test the write ahead log new feature (default: false).
+hibench.streambench.spark.checkpointPath | If `testWAL` is true, this path to store stream context in hdfs shall be specified. If false, it can be empty (default: /var/tmp)
+hibench.streambench.spark.useDirectMode | Whether to use direct approach or not (dafault: true).
+hibench.streambench.flink.home | /PATH/TO/FLINK/HOME
+hibench.streambench.flink.parallelism | Default parallelism of Flink job.
+hibench.streambench.flink.bufferTimeout | 
+hibench.streambench.flink.checkpointDuration | 
+hibench.streambench.storm.home | /PATH/TO/STORM/HOME
+hibench.streambench.storm.nimbus | Nimbus of storm cluster.
+hibench.streambench.storm.nimbusAPIPort | Nimbus port (default as 6627).
+hibench.streambench.storm.nimbusContactInterval | Time interval to contact nimbus to judge if finished.
+hibench.streambench.storm.worker_count | Number of workers of Storm. Number of most bolt threads is also equal to this param.
+hibench.streambench.storm.spout_threads | Number of kafka spout threads of Storm.
+hibench.streambench.storm.bolt_threads | Number of bolt threads altogether.
+hibench.streambench.storm.read_from_start | Kafka arg indicating whether to read data from kafka from the start or go on to read from last position (default as `true`).
+hibench.streambench.storm.ackon | Whether to run on ack (default as `true`).
+hibench.streambench.gearpump.home | /PATH/TO/GEARPUMP/HOME
+hibench.streambench.gearpump.executors | 
+hibench.streambench.gearpump.parallelism | 
 
 ### Run. 
 
