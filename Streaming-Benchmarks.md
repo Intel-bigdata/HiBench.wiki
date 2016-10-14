@@ -82,21 +82,23 @@ hibench.streambench.gearpump.home | /PATH/TO/GEARPUMP/HOME
 hibench.streambench.gearpump.executors | 
 hibench.streambench.gearpump.parallelism | 
 
+* The second file you need to configure is: `workloads/streambench/conf/10-streamingbench-userdefine.conf`
+
 ### Run. 
 
 Usually you need to run the streaming data generation scripts to push data to kafka while running the streaming job. Please create the kafka topics first, generate the seed file and then generate the real data. You can run the following 3 scripts.
 
 ```
-  workloads/stremingbench/prepare/initTopics.sh
+  workloads/strembench/prepare/initTopics.sh
 
-  workloads/stremingbench/prepare/genSeedDataset.sh
+  workloads/strembench/prepare/genSeedDataset.sh
 
-  workloads/stremingbench/prepare/gendata.sh
+  workloads/strembench/prepare/gendata.sh
 ```
 While the data are being sent to kafka, start the streaming job like Spark Streaming to process the data:
 
 ```
-  workloads/stremingbench/spark/bin/run.sh
+  workloads/strembench/spark/bin/run.sh
 ```
 
 ### View the report.
