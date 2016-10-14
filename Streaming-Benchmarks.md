@@ -37,7 +37,7 @@
 ### HiBench setup
    The configuration file for `Streaming Benchmarks` consists of two directories: the `conf` and the `workloads/streambench/conf/`, the latter is overwrite the former. 
 
-* The first file you need to configure is: `conf/01-default-streamingbench.conf`
+* The first file you need to configure is: `conf/01-default-streamingbench.conf`. The parameter of this file is the default value, the settings should not be changed again, if you need to adjust the parameters should be in the latter file.
 
 Param Name      | Param Meaning
 ----------------|--------------------------------------------------------
@@ -82,11 +82,11 @@ hibench.streambench.gearpump.home | /PATH/TO/GEARPUMP/HOME
 hibench.streambench.gearpump.executors | 
 hibench.streambench.gearpump.parallelism | 
 
-* The second file you need to configure is: `workloads/streambench/conf/10-streamingbench-userdefine.conf`
+* The second file you can configure is: `workloads/streambench/conf/10-streamingbench-userdefine.conf`. The configuration parameters of this file are to rewrite the above parameters, all the parameters need to be adjusted can be rewritten here.
 
 ### Run. 
 
-Usually you need to run the streaming data generation scripts to push data to kafka while running the streaming job. Please create the kafka topics first, generate the seed file and then generate the real data. You can run the following 3 scripts.
+Usually you need to run the streaming data generation scripts to push data to Kafka while running the streaming job. Please create the Kafka topics first, generate the seed file and then generate the real data. You can run the following 3 scripts.
 
 ```
   workloads/strembench/prepare/initTopics.sh
