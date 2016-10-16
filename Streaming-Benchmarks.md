@@ -102,4 +102,4 @@ While the data are being sent to kafka, start the streaming job like Spark Strea
 ```
 
 ### View the report.
-You can use `metrics reader` to collect the report data. 
+You can use `metrics reader` to collect the report data. The `metrics reader` need to read data from Kafka, so you need to provide the topic. 
