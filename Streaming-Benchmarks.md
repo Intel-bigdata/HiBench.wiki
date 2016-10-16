@@ -115,7 +115,7 @@ You can use `metrics reader` to collect the report data. The `metrics reader` ne
    * `NUM_OF_THREADS`: The number of threads used to read data from Kafka.
    * `REPORT_PATH`: The location where the report is stored.
 
-Now you can see the report(`topic_b.csv`) in the `${REPORT_PATH}`.
+Now you can see the report(`topic_b.csv`) in the `${REPORT_PATH}` directory.
 
 ### Stop the streaming workloads.
 
