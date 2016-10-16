@@ -107,7 +107,7 @@ You can use `metrics reader` to collect the report data. The `metrics reader` ne
   workloads/streambench/common/metrics_reader.sh
 ```
 *Note*: 
-   You need to modify a variable before using this script: 
+   You need to modify several variables before using this script: 
       
    * `KAFKA_FOLDER`: The folder of Kafka. 
    * `ZK_HOST`: Zookeeper address for Kafka server. Written in mode `HOST:PORT,HOST:PORT`.
