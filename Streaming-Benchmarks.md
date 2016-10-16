@@ -102,13 +102,21 @@ While the data are being sent to kafka, start the streaming job like Spark Strea
 ```
 
 ### View the report.
-You can use `metrics reader` to collect the report data. The `metrics reader` need to read data from Kafka, so you need to provide the topic. 
+You can use `metrics reader` to collect the report data. The `metrics reader` need to read data from Kafka, so you need to provide the topic (topic_b). 
 ```
   workloads/streambench/common/metrics_reader.sh
 ```
-*Note*: You need to modify a variable before using this script: 
-      `KAFKA_FOLDER`: The folder of Kafka.
-      `ZK_HOST`: Zookeeper address for Kafka server. Written in mode `HOST:PORT,HOST:PORT`.
-      `NUM_OF_RECORDS`: The number of records reading data from Kafka.
-      `NUM_OF_THREADS`: The number of threads used to read data from Kafka.
-      `REPORT_PATH`: The location where the report is stored.
+*Note*: 
+   You need to modify a variable before using this script: 
+      
+   * `KAFKA_FOLDER`: The folder of Kafka. 
+   * `ZK_HOST`: Zookeeper address for Kafka server. Written in mode `HOST:PORT,HOST:PORT`.
+   * `NUM_OF_RECORDS`: The number of records reading data from Kafka.
+   * `NUM_OF_THREADS`: The number of threads used to read data from Kafka.
+   * `REPORT_PATH`: The location where the report is stored.
+
+Now you can see the report(`topic_b.csv`) in the `${REPORT_PATH}`.
+
+### Stop the streaming workloads.
+
+For SparkStreaming press `ctrl+c` will stop the works. For Storm & Trident, you'll need to execute `storm/bin/stop.sh` to stop the works. For Samza, currently you'll have to kill all applications in YARN manually, or restart YARN cluster directly.
