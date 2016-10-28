@@ -91,7 +91,7 @@
 
 7. Run. Usually you need to run the streaming data generation scripts to push data to kafka while running the streaming job. Please create the kafka topics first, generate the seed file and then generate the real data. You can run the following 3 scripts.
 
-        workloads/streamingbench/prepare/initTopics.sh
+        workloads/streamingbench/prepare/initTopic.sh
         workloads/streamingbench/prepare/genSeedDataset.sh
         workloads/streamingbench/prepare/gendata.sh
 
