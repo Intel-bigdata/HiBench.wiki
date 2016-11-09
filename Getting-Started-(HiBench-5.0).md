@@ -1,5 +1,7 @@
 ### Getting Started ###
 
+Note: this is for HiBench 5.0
+
 1. System setup.
 
      (1) Setup JDK, Hadoop-YARN, Spark runtime environment properly.
