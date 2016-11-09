@@ -1,4 +1,5 @@
 ### Getting Started for StreamingBench ###
+Note: this is for HiBench 5.0
 
 1. Prerequirements.
 
