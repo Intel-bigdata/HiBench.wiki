@@ -1,5 +1,7 @@
 ### Advanced Configurations ###
 
+Note: this is for HiBench 5.0
+
 1. Parallelism, memory, executor number tuning:
 
           hibench.default.map.parallelism       Mapper numbers in MR,
