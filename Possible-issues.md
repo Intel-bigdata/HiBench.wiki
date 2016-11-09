@@ -1,5 +1,7 @@
 ### Possible issues ###
 
+Note: this is for HiBench 5.0
+
 1. Running with CDH/MR1:
 
    For a tarball deployed CDH/MR1, please recreate symlink file `hadoop-*-cdh*/share/hadoop/mapreduce` to point to correct folder:
